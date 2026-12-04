@@ -9,10 +9,10 @@
   <meta name="description" content="KontoMate shows your bank accounts, investments, crypto, gold and cash in one dashboard. A read-only wealth tracker: it can never move your money." />
   <meta name="theme-color" content="#f5f5f2" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="assets/favicon.svg?v=74ca127ef5" type="image/svg+xml" />
-  <link rel="icon" href="assets/favicon-48.png?v=74ca127ef5" type="image/png" sizes="48x48" />
-  <link rel="icon" href="assets/icon-192.png?v=74ca127ef5" type="image/png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=74ca127ef5" />
+  <link rel="icon" href="assets/favicon.svg?v=e58b08a537" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-48.png?v=e58b08a537" type="image/png" sizes="48x48" />
+  <link rel="icon" href="assets/icon-192.png?v=e58b08a537" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=e58b08a537" />
   <link rel="canonical" href="https://kontomate.com/" />
   <meta property="og:title" content="KontoMate: the full picture of your money" />
   <meta property="og:description" content="Banks, brokers, crypto, gold and cash in one read-only dashboard, from the statements you import. No logins, no keys, no access to your accounts." />
@@ -84,7 +84,7 @@
         "image": "https://kontomate.com/assets/og-image.png",
         "description": "KontoMate is a read-only wealth tracker. It shows bank accounts, investments, crypto, gold and cash in one view, with budgets, goals and an AI assistant, and it can never move money.",
         "featureList": [
-          "Bank statements imported as a file, PDF or photo (no bank login)",
+          "Bank statements imported as PDF, CSV, Excel or XML, or as a photo (no bank login)",
           "Broker and crypto exchange statements, exports or screenshots imported the same way (no logins, no API keys)",
           "Gold and silver by the gram, cash, home and car",
           "Budget and income and expense plan, goals and recurring investments, detected subscriptions",
@@ -112,8 +112,8 @@
   }
   </script>
   <!-- No trackers, no cookies, no third-party requests: everything below is served from this site. -->
-  <script src="assets/theme-init.js?v=74ca127ef5"></script>
-  <link rel="stylesheet" href="assets/site.css?v=74ca127ef5" />
+  <script src="assets/theme-init.js?v=e58b08a537"></script>
+  <link rel="stylesheet" href="assets/site.css?v=e58b08a537" />
 </head>
 <body>
   <!-- Lucide icons (ISC licence), drawn once and reused with <use>. -->
@@ -128,6 +128,11 @@
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+    <symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-file-x" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m8 12.5-5 5"/><path d="m3 12.5 5 5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
@@ -250,7 +255,7 @@
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span>
             <h3 data-i18n="tracks.banks.title">Bank accounts</h3>
-            <p data-i18n="tracks.banks.text">Import statements as a file, PDF or photo.</p>
+            <p data-i18n="tracks.banks.text">Import statements as PDF, CSV, Excel or XML, or as a photo.</p>
           </li>
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
@@ -286,7 +291,7 @@
             <li><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><div><strong data-i18n="tools.goals.title">Goals and recurring investments</strong><p data-i18n="tools.goals.text">Save towards a target, or invest a fixed amount each month.</p></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg><div><strong data-i18n="tools.subs.title">Subscriptions found for you</strong><p data-i18n="tools.subs.text">Repeating payments, spotted for you.</p></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><strong data-i18n="tools.assistant.title">An assistant that knows your numbers</strong><p data-i18n="tools.assistant.text">Ask in words or with a photo. Facts, never advice.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div><strong data-i18n="tools.import.title">Import from a photo or PDF</strong><p data-i18n="tools.import.text">Statements, receipts and invoices, read for you.</p></div></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div><strong data-i18n="tools.import.title">Import a file or a photo</strong><p data-i18n="tools.import.text">Statements in PDF, CSV, Excel or XML, receipts and invoices, read for you.</p></div></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><div><strong data-i18n="tools.alerts.title">Alerts and a monthly report</strong><p data-i18n="tools.alerts.text">Price and budget alerts, and a monthly summary.</p></div></li>
           </ul>
         </div>
@@ -309,20 +314,37 @@
             </ul>
           </div>
         </div>
-        <ul class="promise-list" data-reveal>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg>
-            <div><strong data-i18n="promise.bank.title">No logins, no passwords, no keys</strong><p data-i18n="promise.bank.text">KontoMate never asks for the login of your bank, broker or exchange, and holds no API keys.</p></div>
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-            <div><strong data-i18n="promise.walled.title">Walled off from your other apps</strong><p data-i18n="promise.walled.text">It can't reach your bank, your brokers or any other app. It sees only the files you choose to import, and you check every row.</p></div>
-          </li>
-          <li>
-            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
-            <div><strong data-i18n="promise.data.title">Your data, under your control</strong><p data-i18n="promise.data.text">Two-factor login, amounts hidden in one tap, export or delete everything.</p></div>
-          </li>
-        </ul>
+        <!-- Is my data safe? The six reassurances of the app's DataSafety.tsx (safety.* keys there), owner's decision of 04.12.2026:
+             reassure, don't list what is stored. Every sentence must stay true of the app. -->
+        <div id="safety" class="safety" data-reveal>
+          <h3 class="safety-title" data-i18n="safety.title">Is my data safe?</h3>
+          <ul class="promise-list">
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg>
+              <div><strong data-i18n="safety.money.title">Your money can't be moved</strong><p data-i18n="safety.money.text">KontoMate can't pay, transfer, buy or sell, and never will.</p></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg>
+              <div><strong data-i18n="safety.bank.title">No bank passwords, ever</strong><p data-i18n="safety.bank.text">KontoMate never connects to your bank and never asks for your bank login, PIN or card number.</p></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-file-x"/></svg>
+              <div><strong data-i18n="safety.files.title">Your files aren't kept</strong><p data-i18n="safety.files.text">A statement is read once to find its rows. The file itself isn't stored.</p></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>
+              <div><strong data-i18n="safety.private.title">Your finances stay private</strong><p data-i18n="safety.private.text">Every account is walled off from all others, and the eye icon hides your amounts on screen.</p></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <div><strong data-i18n="safety.login.title">Your login is protected</strong><p data-i18n="safety.login.text">Two-factor authentication, an alert for each new browser and automatic logout when you step away.</p></div>
+            </li>
+            <li>
+              <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>
+              <div><strong data-i18n="safety.leave.title">Leave whenever you like</strong><p data-i18n="safety.leave.text">Download everything or delete your account at any time, and your data goes with it.</p></div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -434,7 +456,7 @@
           </details>
           <details>
             <summary data-i18n="faq.which.q">Which banks and platforms work?</summary>
-            <p data-i18n="faq.which.a">Any bank, broker or crypto exchange that gives you a statement, an export (PDF or CSV) or a screenshot. You import it; nothing is connected.</p>
+            <p data-i18n="faq.which.a">Any bank, broker or crypto exchange that gives you a statement, an export (PDF, CSV, Excel or XML) or a screenshot. You import it; nothing is connected.</p>
           </details>
           <details>
             <summary data-i18n="faq.advice.q">Does it tell me what to invest in?</summary>
@@ -512,6 +534,7 @@
         <h2 class="footer-h" data-i18n="footer.product">Product</h2>
         <a href="#tracks" data-i18n="nav.features">Features</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#safety" data-i18n="safety.title">Is my data safe?</a>
         <a href="https://demo.kontomate.com" data-i18n="cta.demo">Try the demo</a>
         <a class="live-only" href="https://app.kontomate.com/auth/login" data-i18n="nav.login">Log in</a>
         <a class="soon-only" href="#waitlist" data-i18n="cta.notifyShort">Get notified</a>
@@ -541,7 +564,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=74ca127ef5"></script>
-  <script src="assets/site.js?v=74ca127ef5"></script>
+  <script src="assets/i18n.js?v=e58b08a537"></script>
+  <script src="assets/site.js?v=e58b08a537"></script>
 </body>
 </html>

@@ -97,7 +97,7 @@ The plan (21.11.2026) is the private artifact "KontoMate Search Plan". What live
 
 - **One address:** kontomate.com only. www and http redirect (Cloudflare); `kontomate-web.pages.dev` sends `X-Robots-Tag: noindex` (`_headers` for static files, the middleware for `/` and `/about/`).
 - **Structured data (JSON-LD)** in `index.html` and `about/index.html`: HadesFlow as the Organization (`@id` `https://hadesflow.com/#organization`), the KontoMate WebSite (alternate name "Kontomate") and WebApplication. Keep company facts in step with the legal notice. Add `offers` only when sign-up opens. JSON-LD is data, so the CSP doesn't block it.
-- **Share tags:** `og:image` is `assets/og-image.png` (absolute URL, not stamped); regenerate it if the slogan changes.
+- **Share tags:** `og:image` is `assets/og-image.png?v=YYYYMMDD` (absolute URL, not stamped). After the hero card or the slogan changes, run `node scripts/og-image.mjs` (renders it from the hero card in `index.html` with headless Chrome) and bump `?v=` in `index.html` and `about/index.html` (og:image and JSON-LD), so link previews fetch the new picture.
 - **Sitemap:** list every indexable page with `lastmod`. `/legal/` stays `noindex` until the lawyer approves the texts.
 - **Category words:** "wealth tracker", "net worth tracker", "portfolio tracker", "money management". Not "investing app", and "wealth management" only to say KontoMate is not a wealth manager.
 

@@ -9,10 +9,10 @@
   <meta name="description" content="KontoMate shows your bank accounts, investments, crypto, gold and cash in one dashboard. A read-only wealth tracker: it can never move your money." />
   <meta name="theme-color" content="#f5f5f2" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="assets/favicon.svg?v=e58b08a537" type="image/svg+xml" />
-  <link rel="icon" href="assets/favicon-48.png?v=e58b08a537" type="image/png" sizes="48x48" />
-  <link rel="icon" href="assets/icon-192.png?v=e58b08a537" type="image/png" sizes="192x192" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=e58b08a537" />
+  <link rel="icon" href="assets/favicon.svg?v=9443df7b44" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-48.png?v=9443df7b44" type="image/png" sizes="48x48" />
+  <link rel="icon" href="assets/icon-192.png?v=9443df7b44" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=9443df7b44" />
   <link rel="canonical" href="https://kontomate.com/" />
   <meta property="og:title" content="KontoMate: the full picture of your money" />
   <meta property="og:description" content="Banks, brokers, crypto, gold and cash in one read-only dashboard, from the statements you import. No logins, no keys, no access to your accounts." />
@@ -112,8 +112,8 @@
   }
   </script>
   <!-- No trackers, no cookies, no third-party requests: everything below is served from this site. -->
-  <script src="assets/theme-init.js?v=e58b08a537"></script>
-  <link rel="stylesheet" href="assets/site.css?v=e58b08a537" />
+  <script src="assets/theme-init.js?v=9443df7b44"></script>
+  <link rel="stylesheet" href="assets/site.css?v=9443df7b44" />
 </head>
 <body>
   <!-- Lucide icons (ISC licence), drawn once and reused with <use>. -->
@@ -133,6 +133,10 @@
     <symbol id="i-file-x" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m8 12.5-5 5"/><path d="m3 12.5 5 5"/></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
@@ -213,19 +217,36 @@
               <span class="pill pill-up">+3.5%</span>
             </div>
             <p class="mock-total stat">€26,554.05</p>
-            <svg class="mock-chart" viewBox="0 0 320 110" aria-hidden="true" focusable="false">
-              <defs><linearGradient id="mock-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stop-a"/><stop offset="1" class="stop-b"/></linearGradient></defs>
-              <line class="grid" x1="0" y1="36" x2="320" y2="36"/>
-              <line class="grid" x1="0" y1="72" x2="320" y2="72"/>
-              <line class="grid" x1="0" y1="108" x2="320" y2="108"/>
-              <path class="area" d="M0 92 C30 88 45 96 70 84 S115 70 140 74 S185 58 210 50 S255 30 280 26 S300 22 312 20 L312 110 L0 110Z"/>
-              <path class="line" pathLength="1" d="M0 92 C30 88 45 96 70 84 S115 70 140 74 S185 58 210 50 S255 30 280 26 S300 22 312 20"/>
-              <circle class="end" cx="312" cy="20" r="5"/>
-            </svg>
-            <ul class="mock-split">
-              <li><span class="dot d1"></span><span data-i18n="mock.cash">Cash</span><span class="stat">€11,885.75</span></li>
-              <li><span class="dot d2"></span><span data-i18n="mock.investments">Investments</span><span class="stat">€14,668.30</span></li>
-            </ul>
+            <!-- Allocation of the demo account: the four amounts add up to the total; arcs are shares of pathLength 100,
+                 each 1 shorter for the gap, starting at 12 o'clock. Every slice has its labelled row below. -->
+            <div class="mock-body">
+              <div class="mock-donut-wrap">
+                <svg class="mock-donut" viewBox="0 0 120 120" focusable="false" role="img" aria-label="Allocation: cash €11,885.75 (44.8%), stocks and ETFs €9,420.10 (35.5%), crypto €3,412.70 (12.9%), gold and silver €1,835.50 (6.9%)." data-i18n-attr="aria-label:mock.donut">
+                  <g class="mock-arcs">
+                    <circle class="mock-arc mock-a1" cx="60" cy="60" r="44" pathLength="100" stroke-dasharray="43.76 100" stroke-dashoffset="-0.5"/>
+                    <circle class="mock-arc mock-a2" cx="60" cy="60" r="44" pathLength="100" stroke-dasharray="34.48 100" stroke-dashoffset="-45.26"/>
+                    <circle class="mock-arc mock-a3" cx="60" cy="60" r="44" pathLength="100" stroke-dasharray="11.85 100" stroke-dashoffset="-80.74"/>
+                    <circle class="mock-arc mock-a4" cx="60" cy="60" r="44" pathLength="100" stroke-dasharray="5.91 100" stroke-dashoffset="-93.59"/>
+                  </g>
+                </svg>
+                <p class="mock-donut-center" aria-hidden="true"><span class="stat">4</span><span data-i18n="mock.types">asset types</span></p>
+              </div>
+              <ul class="mock-legend">
+                <li><span class="mock-tile"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="mock-name"><span class="mock-key mock-k1" aria-hidden="true"></span><span data-i18n="mock.cash">Cash</span></span><span class="mock-pct">44.8%</span><span class="mock-amt stat">€11,885.75</span></li>
+                <li><span class="mock-tile"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span class="mock-name"><span class="mock-key mock-k2" aria-hidden="true"></span><span data-i18n="mock.stocks">Stocks and ETFs</span></span><span class="mock-pct">35.5%</span><span class="mock-amt stat">€9,420.10</span></li>
+                <li><span class="mock-tile"><svg class="icon" aria-hidden="true"><use href="#i-bitcoin"/></svg></span><span class="mock-name"><span class="mock-key mock-k3" aria-hidden="true"></span><span data-i18n="mock.crypto">Crypto</span></span><span class="mock-pct">12.9%</span><span class="mock-amt stat">€3,412.70</span></li>
+                <li><span class="mock-tile"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="mock-name"><span class="mock-key mock-k4" aria-hidden="true"></span><span data-i18n="mock.gold">Gold and silver</span></span><span class="mock-pct">6.9%</span><span class="mock-amt stat">€1,835.50</span></li>
+              </ul>
+            </div>
+            <!-- Net worth, end of each month from June to December (22,600 … 26,554.05): y = 44 − (value − 22,500) / 4,300 × 40. -->
+            <div class="mock-trend">
+              <p class="label" data-i18n="mock.trend">Last 6 months</p>
+              <svg class="mock-spark" viewBox="0 0 300 48" aria-hidden="true" focusable="false">
+                <path class="mock-spark-line" pathLength="1" d="M4 43.1 L52.7 40.3 L101.3 35.6 L150 38.4 L198.7 27.3 L247.3 14.7 L296 6.3"/>
+                <circle class="mock-spark-end" cx="296" cy="6.3" r="3.5"/>
+              </svg>
+              <p class="mock-months"><span data-i18n="mock.jun">Jun</span><span data-i18n="mock.sep">Sep</span><span data-i18n="mock.dec">Dec</span></p>
+            </div>
           </div>
           <div class="mock-chat">
             <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
@@ -237,10 +258,10 @@
 
       <div class="wrap">
         <ul class="trust">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span data-i18n="trust.readonly">Read-only, always</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="trust.nologin">No logins or keys</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="trust.2fa">Two-factor login</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="trust.languages">8 languages</span></li>
+          <li><span class="trust-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span><span data-i18n="trust.readonly">Read-only, always</span></li>
+          <li><span class="trust-tile"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span><span data-i18n="trust.nologin">No logins or keys</span></li>
+          <li><span class="trust-tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span data-i18n="trust.2fa">Two-factor login</span></li>
+          <li><span class="trust-tile"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span><span data-i18n="trust.languages">8 languages</span></li>
         </ul>
       </div>
     </section>
@@ -256,43 +277,76 @@
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bank"/></svg></span>
             <h3 data-i18n="tracks.banks.title">Bank accounts</h3>
             <p data-i18n="tracks.banks.text">Import statements as PDF, CSV, Excel or XML, or as a photo.</p>
+            <div class="vis" aria-hidden="true">
+              <div class="vis-chips"><span>PDF</span><span>CSV</span><span>XLSX</span><span>XML</span><span data-i18n="tracks.vis.photo">photo</span></div>
+              <div class="vis-line"><span data-i18n="tracks.vis.salary">Salary</span><b class="pos">+2,400.00</b></div>
+              <div class="vis-line"><span data-i18n="tracks.vis.groceries">Groceries</span><b>−58.30</b></div>
+            </div>
           </li>
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
             <h3 data-i18n="tracks.stocks.title">Stocks and ETFs</h3>
             <p data-i18n="tracks.stocks.text">From your broker's statement, export or a screenshot.</p>
+            <div class="vis" aria-hidden="true">
+              <div class="vis-line"><span class="vis-tick">VWCE</span><span class="vis-qty">×12</span><b>€ 1,482</b></div>
+              <div class="vis-line"><span class="vis-tick">AAPL</span><span class="vis-qty">×5</span><b>€ 1,030</b></div>
+            </div>
           </li>
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bitcoin"/></svg></span>
             <h3 data-i18n="tracks.crypto.title">Crypto</h3>
             <p data-i18n="tracks.crypto.text">From your exchange's export or a screenshot of your wallet.</p>
+            <div class="vis" aria-hidden="true">
+              <div class="vis-line"><span class="vis-tick">BTC</span><svg class="vis-spark" viewBox="0 0 80 28" preserveAspectRatio="none"><polyline points="0,22 10,18 20,20 30,12 40,15 50,8 60,11 70,5 80,7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b>€ 3,120</b></div>
+              <div class="vis-line"><span class="vis-tick">ETH</span><svg class="vis-spark" viewBox="0 0 80 28" preserveAspectRatio="none"><polyline points="0,10 10,14 20,9 30,16 40,13 50,19 60,15 70,20 80,17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b>€ 890</b></div>
+            </div>
           </li>
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span>
             <h3 data-i18n="tracks.gold.title">Gold and silver</h3>
             <p data-i18n="tracks.gold.text">By the gram, at today's price.</p>
+            <div class="vis" aria-hidden="true">
+              <div class="vis-line"><span class="vis-ico"><svg class="icon"><use href="#i-coins"/></svg></span><span data-i18n="tracks.vis.gold">Gold</span><span class="vis-qty">5 g</span></div>
+              <div class="vis-line"><span class="vis-qty">5 × 94.20</span><b>€ 471.00</b></div>
+            </div>
           </li>
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span>
             <h3 data-i18n="tracks.cash.title">Cash</h3>
             <p data-i18n="tracks.cash.text">Your wallet counts too.</p>
+            <div class="vis" aria-hidden="true">
+              <div class="vis-line"><span class="vis-ico"><svg class="icon"><use href="#i-wallet"/></svg></span><span data-i18n="tracks.vis.wallet">Wallet</span><b>€ 240.00</b></div>
+            </div>
           </li>
           <li class="tile" data-reveal>
             <span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
             <h3 data-i18n="tracks.property.title">Home and car</h3>
             <p data-i18n="tracks.property.text">Monthly costs, rent and reminders.</p>
+            <div class="vis" aria-hidden="true">
+              <div class="vis-cost"><span class="vis-ico"><svg class="icon"><use href="#i-home"/></svg></span><span data-i18n="tracks.vis.home">Home</span><b>€ 420</b><i style="--w:84%"></i></div>
+              <div class="vis-cost"><span class="vis-ico"><svg class="icon"><use href="#i-car"/></svg></span><span data-i18n="tracks.vis.car">Car</span><b>€ 135</b><i style="--w:45%"></i></div>
+            </div>
           </li>
         </ul>
+
+        <div class="how" data-reveal>
+          <h3 class="tools-title" data-i18n="how.title">How KontoMate works</h3>
+          <ol class="how-steps">
+            <li><span class="how-num" aria-hidden="true">1</span><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span><div><strong data-i18n="how.s1.title">Download a file</strong><p data-i18n="how.s1.text">From your bank's or platform's app or website: a statement (PDF, CSV, Excel, XML) or a screenshot of your positions.</p></div></li>
+            <li><span class="how-num" aria-hidden="true">2</span><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span><div><strong data-i18n="how.s2.title">Import it here</strong><p data-i18n="how.s2.text">KontoMate reads it and you check every row before anything is saved.</p></div></li>
+            <li><span class="how-num" aria-hidden="true">3</span><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></span><div><strong data-i18n="how.s3.title">See your money</strong><p data-i18n="how.s3.text">Balances, spending, budget and net worth fill in by themselves.</p></div></li>
+          </ol>
+        </div>
 
         <div class="tools" data-reveal>
           <h3 class="tools-title" data-i18n="tools.title">And what you do with it</h3>
           <ul class="tool-list">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pie"/></svg><div><strong data-i18n="tools.budget.title">Budget and plan</strong><p data-i18n="tools.budget.text">Spending sorted into categories, against your budget.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><div><strong data-i18n="tools.goals.title">Goals and recurring investments</strong><p data-i18n="tools.goals.text">Save towards a target, or invest a fixed amount each month.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg><div><strong data-i18n="tools.subs.title">Subscriptions found for you</strong><p data-i18n="tools.subs.text">Repeating payments, spotted for you.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><strong data-i18n="tools.assistant.title">An assistant that knows your numbers</strong><p data-i18n="tools.assistant.text">Ask in words or with a photo. Facts, never advice.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div><strong data-i18n="tools.import.title">Import a file or a photo</strong><p data-i18n="tools.import.text">Statements in PDF, CSV, Excel or XML, receipts and invoices, read for you.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><div><strong data-i18n="tools.alerts.title">Alerts and a monthly report</strong><p data-i18n="tools.alerts.text">Price and budget alerts, and a monthly summary.</p></div></li>
+            <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pie"/></svg></span><div><strong data-i18n="tools.budget.title">Budget and plan</strong><p data-i18n="tools.budget.text">Spending sorted into categories, against your budget.</p></div></li>
+            <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><div><strong data-i18n="tools.goals.title">Goals and recurring investments</strong><p data-i18n="tools.goals.text">Save towards a target, or invest a fixed amount each month.</p></div></li>
+            <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></span><div><strong data-i18n="tools.subs.title">Subscriptions found for you</strong><p data-i18n="tools.subs.text">Repeating payments, spotted for you.</p></div></li>
+            <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong data-i18n="tools.assistant.title">An assistant that knows your numbers</strong><p data-i18n="tools.assistant.text">Ask in words or with a photo. Facts, never advice.</p></div></li>
+            <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><strong data-i18n="tools.import.title">Import a file or a photo</strong><p data-i18n="tools.import.text">Statements in PDF, CSV, Excel or XML, receipts and invoices, read for you.</p></div></li>
+            <li><span class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span><div><strong data-i18n="tools.alerts.title">Alerts and a monthly report</strong><p data-i18n="tools.alerts.text">Price and budget alerts, and a monthly summary.</p></div></li>
           </ul>
         </div>
       </div>
@@ -320,27 +374,27 @@
           <h3 class="safety-title" data-i18n="safety.title">Is my data safe?</h3>
           <ul class="promise-list">
             <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg>
+              <span class="safety-tile"><svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg></span>
               <div><strong data-i18n="safety.money.title">Your money can't be moved</strong><p data-i18n="safety.money.text">KontoMate can't pay, transfer, buy or sell, and never will.</p></div>
             </li>
             <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg>
+              <span class="safety-tile"><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg></span>
               <div><strong data-i18n="safety.bank.title">No bank passwords, ever</strong><p data-i18n="safety.bank.text">KontoMate never connects to your bank and never asks for your bank login, PIN or card number.</p></div>
             </li>
             <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-file-x"/></svg>
+              <span class="safety-tile"><svg class="icon" aria-hidden="true"><use href="#i-file-x"/></svg></span>
               <div><strong data-i18n="safety.files.title">Your files aren't kept</strong><p data-i18n="safety.files.text">A statement is read once to find its rows. The file itself isn't stored.</p></div>
             </li>
             <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg>
+              <span class="safety-tile"><svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg></span>
               <div><strong data-i18n="safety.private.title">Your finances stay private</strong><p data-i18n="safety.private.text">Every account is walled off from all others, and the eye icon hides your amounts on screen.</p></div>
             </li>
             <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <span class="safety-tile"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
               <div><strong data-i18n="safety.login.title">Your login is protected</strong><p data-i18n="safety.login.text">Two-factor authentication, an alert for each new browser and automatic logout when you step away.</p></div>
             </li>
             <li>
-              <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>
+              <span class="safety-tile"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg></span>
               <div><strong data-i18n="safety.leave.title">Leave whenever you like</strong><p data-i18n="safety.leave.text">Download everything or delete your account at any time, and your data goes with it.</p></div>
             </li>
           </ul>
@@ -360,19 +414,23 @@
               <span data-i18n="cta.demo">Try the demo</span>
             </a>
           </div>
-          <!-- A preview of the demo dashboard (sample figures; they add up to the hero card's total). -->
+          <!-- A preview of another view of the demo: this month's budget, a reminder and the subscriptions found
+               (sample figures). Bar widths are the shares spent (.demo-w1 … .demo-w4 in site.css); the one over
+               budget says so in words, not only in colour. -->
           <div class="demo-preview" aria-hidden="true">
             <div class="app-window">
-              <div class="app-bar"><i></i><i></i><i></i></div>
+              <div class="app-bar"><i></i><i></i><i></i><span class="demo-sample" data-i18n="demo.sample">Sample figures</span></div>
               <div class="app-body">
-                <p class="label" data-i18n="mock.label">Net worth</p>
-                <p class="app-total stat">€26,554.05</p>
-                <div class="alloc-bar"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span></div>
-                <ul class="alloc-list">
-                  <li><span class="dot s1"></span><span data-i18n="mock.cash">Cash</span><span class="stat">€11,885.75</span></li>
-                  <li><span class="dot s2"></span><span data-i18n="tracks.stocks.title">Stocks and ETFs</span><span class="stat">€9,420.10</span></li>
-                  <li><span class="dot s3"></span><span data-i18n="tracks.crypto.title">Crypto</span><span class="stat">€3,412.70</span></li>
-                  <li><span class="dot s4"></span><span data-i18n="tracks.gold.title">Gold and silver</span><span class="stat">€1,835.50</span></li>
+                <p class="label" data-i18n="demo.budget">Budget this month</p>
+                <ul class="demo-budget">
+                  <li><p class="demo-row"><span data-i18n="demo.food">Food</span><span class="demo-amt"><span class="stat">€386.40</span> <span data-i18n="demo.of">of</span> <span class="stat">€450</span></span></p><span class="demo-track"><span class="demo-fill demo-w1"></span></span></li>
+                  <li><p class="demo-row"><span data-i18n="demo.transport">Transport</span><span class="demo-amt"><span class="stat">€118.20</span> <span data-i18n="demo.of">of</span> <span class="stat">€150</span></span></p><span class="demo-track"><span class="demo-fill demo-w2"></span></span></li>
+                  <li><p class="demo-row"><span data-i18n="demo.home">Home</span><span class="demo-amt"><span class="stat">€742</span> <span data-i18n="demo.of">of</span> <span class="stat">€800</span></span></p><span class="demo-track"><span class="demo-fill demo-w3"></span></span></li>
+                  <li class="demo-is-over"><p class="demo-row"><span data-i18n="demo.fun">Going out</span><span class="demo-amt"><span class="stat">€172</span> <span data-i18n="demo.of">of</span> <span class="stat">€160</span></span></p><span class="demo-track"><span class="demo-fill demo-w4"></span></span><p class="demo-over" data-i18n="demo.over">Over by €12</p></li>
+                </ul>
+                <ul class="demo-notes">
+                  <li><span class="demo-tile"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></span><span data-i18n="demo.reminder">Car insurance due in 5 days</span></li>
+                  <li><span class="demo-tile"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></span><span data-i18n="demo.subs">4 subscriptions found, €46.97 a month</span></li>
                 </ul>
               </div>
             </div>
@@ -435,39 +493,39 @@
         </div>
         <div class="faq">
           <details class="soon-only">
-            <summary data-i18n="faq.when.q">When can I sign up?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-clock"/></svg><span data-i18n="faq.when.q">When can I sign up?</span></summary>
             <p data-i18n="faq.when.a">Soon. Leave your e-mail and we'll write once, when sign-up opens.</p>
           </details>
           <details>
-            <summary data-i18n="faq.move.q">Can KontoMate move my money?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-ban"/></svg><span data-i18n="faq.move.q">Can KontoMate move my money?</span></summary>
             <p data-i18n="faq.move.a">No. It only reads the files you import and what you type.</p>
           </details>
           <details>
-            <summary data-i18n="faq.free.q">Is it free?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-coins"/></svg><span data-i18n="faq.free.q">Is it free?</span></summary>
             <p data-i18n="faq.free.a">Free stays free. Pro is €8 a month or €80 a year.</p>
           </details>
           <details>
-            <summary data-i18n="faq.secure.q">Is it secure?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="faq.secure.q">Is it secure?</span></summary>
             <p data-i18n="faq.secure.a">Yes. KontoMate never asks for the login of your bank, broker or exchange and holds no API keys, so it can't reach your accounts. Two-factor login is available, and every new login sends you an alert.</p>
           </details>
           <details>
-            <summary data-i18n="faq.reach.q">Can KontoMate see my bank or my other apps?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-eye-off"/></svg><span data-i18n="faq.reach.q">Can KontoMate see my bank or my other apps?</span></summary>
             <p data-i18n="faq.reach.a">No. It has no connection to any bank, broker, exchange or other app. It sees only the files you import and what you type, and you check every row before it is saved.</p>
           </details>
           <details>
-            <summary data-i18n="faq.which.q">Which banks and platforms work?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-bank"/></svg><span data-i18n="faq.which.q">Which banks and platforms work?</span></summary>
             <p data-i18n="faq.which.a">Any bank, broker or crypto exchange that gives you a statement, an export (PDF, CSV, Excel or XML) or a screenshot. You import it; nothing is connected.</p>
           </details>
           <details>
-            <summary data-i18n="faq.advice.q">Does it tell me what to invest in?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-chat"/></svg><span data-i18n="faq.advice.q">Does it tell me what to invest in?</span></summary>
             <p data-i18n="faq.advice.a">No. It shows facts about your own money, never recommendations.</p>
           </details>
           <details>
-            <summary data-i18n="faq.delete.q">Can I take my data out, or delete it?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="faq.delete.q">Can I take my data out, or delete it?</span></summary>
             <p data-i18n="faq.delete.a">Yes. Export everything or delete your account in Settings.</p>
           </details>
           <details>
-            <summary data-i18n="faq.demo.q">What happens in the demo?</summary>
+            <summary><svg class="icon faq-ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="faq.demo.q">What happens in the demo?</span></summary>
             <p data-i18n="faq.demo.a">The real app with sample data, in your browser. Nothing is sent to us.</p>
           </details>
         </div>
@@ -564,7 +622,7 @@
     </div>
   </footer>
 
-  <script src="assets/i18n.js?v=e58b08a537"></script>
-  <script src="assets/site.js?v=e58b08a537"></script>
+  <script src="assets/i18n.js?v=9443df7b44"></script>
+  <script src="assets/site.js?v=9443df7b44"></script>
 </body>
 </html>

@@ -30,6 +30,7 @@ The folder is not public: the middleware answers 404 for `/ai-sessions/*` (see `
 
 | Date | Session | Summary |
 |---|---|---|
+| 2026-12-04 | [Richer visuals](2026-12-04-richer-visuals.md) | Client feedback ("the diagram", "only text"): ui-ux-pro-max review; hero donut card, budget demo card, feature vignettes, How it works steps, icon tiles; no emoji (skill rule) |
 | 2026-12-04 | [Excel/XML and "Is my data safe?"](2026-12-04-excel-xml-and-data-safety.md) | Import formats name Excel and XML (8 languages, About, Legal, JSON-LD); the vault band shows the app's six reassurances in place of its three points; footer link |
 | 2026-11-27 | [Import only, and why it's safe](2026-11-27-import-only-and-security.md) | No platform keys or names; "What KontoMate can reach" card and a new FAQ; real plan limits; legal aligned (Eden AI, Brevo for every e-mail, no broker connections); app docs/legal Google → Brevo |
 | 2026-11-21 | [Search and AI visibility basics](2026-11-21-search-visibility.md) | SEO/GEO/AEO audit (private artifact "KontoMate Search Plan"); About page, JSON-LD (HadesFlow + KontoMate), share image and icons, noindex on pages.dev, 404 for internal files, CLAUDE.md and ai-sessions; Bulgarian page postponed; hadesflow.com address fixed in its own repo |

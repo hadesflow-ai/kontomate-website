@@ -170,6 +170,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .lang-menu { animation: none; } }
 /* Narrow phones: globe and name only, so the header still fits on one row. */
 @media (max-width: 439px) { .lang-trigger { min-width: 0; gap: 6px; padding: 0 10px; } .lang-chevron { display: none; } }
+/* Smallest phones (320–359px): the globe alone (the button keeps its "Language" label), so long names like
+   "Български" and a translated main button never push the header past the screen. */
+@media (max-width: 359px) { .lang-current { display: none; } .lang-trigger { width: 40px; padding: 0; justify-content: center; } }
+@media (max-width: 359px) and (pointer: coarse) { .lang-trigger { width: 44px; } }
 @media (min-width: 768px) { .nav { display: flex; } .link-login { display: inline-block; } }
 /* Narrow phones: mark without the wordmark, so language, theme and the main button fit on one row. */
 @media (max-width: 439px) { .site-header .brand span { display: none; } }
@@ -209,27 +213,46 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .pill-up { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
 .pill-up::before { content: "\25B2"; font-size: 0.625rem; }
 .mock-total { font-size: clamp(2.25rem, 4vw, 2.875rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin-top: 8px; }
-.mock-chart { display: block; width: 100%; height: auto; margin: 16px 0 18px; overflow: visible; }
-.mock-chart .grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 5; }
-.mock-chart .line { fill: none; stroke: var(--chart-1); stroke-width: 2.5; stroke-linecap: round; }
-.mock-chart .area { fill: url(#mock-area); }
-.mock-chart .stop-a { stop-color: var(--chart-1); stop-opacity: 0.22; }
-.mock-chart .stop-b { stop-color: var(--chart-1); stop-opacity: 0; }
-.mock-chart .end { fill: var(--chart-1); stroke: var(--card); stroke-width: 3; }
+/* Portfolio overview: a donut of the four asset types (colour is never the only cue: every slice has a labelled
+   row with its icon, amount and share), then a thin six-month net-worth line. */
+.mock-body { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 20px; }
+.mock-donut-wrap { position: relative; }
+.mock-donut { display: block; width: 100%; height: auto; }
+.mock-arcs { transform: rotate(-90deg); transform-origin: 60px 60px; }
+.mock-arc { fill: none; stroke-width: 16; }
+.mock-a1 { stroke: var(--seg-1); } .mock-a2 { stroke: var(--seg-2); } .mock-a3 { stroke: var(--seg-3); } .mock-a4 { stroke: var(--chart-1); }
+.mock-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.mock-donut-center .stat { font-size: 1.5rem; line-height: 1; }
+.mock-donut-center span + span { max-width: 56%; margin-top: 4px; font-family: var(--mono); font-size: 0.625rem; line-height: 1.25; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.mock-legend { display: grid; gap: 12px; }
+.mock-legend li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; grid-template-areas: "tile name amt" "tile pct amt"; column-gap: 12px; align-items: center; }
+.mock-tile { grid-area: tile; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: var(--secondary); color: var(--fg); }
+.mock-tile .icon { width: 17px; height: 17px; }
+.mock-name { grid-area: name; display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.mock-key { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.mock-k1 { background: var(--seg-1); } .mock-k2 { background: var(--seg-2); } .mock-k3 { background: var(--seg-3); } .mock-k4 { background: var(--chart-1); }
+.mock-pct { grid-area: pct; font-size: 0.8125rem; line-height: 1.3; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mock-amt { grid-area: amt; font-size: 0.9375rem; font-weight: 500; text-align: right; }
+.mock-trend { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+.mock-spark { display: block; width: 100%; height: auto; margin: 10px 0 6px; overflow: visible; }
+.mock-spark-line { fill: none; stroke: var(--chart-1); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.mock-spark-end { fill: var(--chart-1); stroke: var(--card); stroke-width: 1.5; }
+.mock-months { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .mock-chart .line { stroke-dasharray: 1; animation: draw 1.1s 0.15s var(--ease) both; }
-  .mock-chart .area, .mock-chart .end { animation: fade-in 0.5s 1s var(--ease) both; }
+  .mock-arc { animation: mock-arc-in 0.9s var(--ease) both; }
+  .mock-a2 { animation-delay: 0.1s; } .mock-a3 { animation-delay: 0.2s; } .mock-a4 { animation-delay: 0.3s; }
+  .mock-spark-line { stroke-dasharray: 1; animation: mock-draw 1.1s 0.3s var(--ease) both; }
+  .mock-spark-end { animation: mock-fade 0.4s 1.3s var(--ease) both; }
 }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.mock-split { display: grid; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; font-size: 0.9375rem; }
-.mock-split li { display: flex; align-items: center; gap: 10px; }
-.mock-split li .stat { margin-left: auto; font-weight: 500; }
-.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.d1 { background: var(--seg-3); }
-.d2 { background: var(--seg-1); }
-/* The assistant question overlaps the card's lower edge, like a chat bubble over the dashboard. */
-.mock-chat { position: relative; display: flex; align-items: center; gap: 10px; background: var(--bubble-bg); color: var(--bubble-fg); border-radius: 16px 16px 4px 16px; padding: 12px 16px; font-size: 0.9375rem; font-weight: 500; justify-self: end; max-width: calc(100% - 24px); margin: -30px 16px 0 0; box-shadow: 0 14px 28px -12px rgb(22 24 29 / 0.45); }
+/* Arcs grow from their start to the length in their stroke-dasharray attribute. */
+@keyframes mock-arc-in { from { stroke-dasharray: 0 100; } }
+@keyframes mock-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mock-fade { from { opacity: 0; } to { opacity: 1; } }
+/* Small phones: the donut above its rows. */
+@media (max-width: 479px) { .mock-body { grid-template-columns: minmax(0, 1fr); gap: 20px; } .mock-donut-wrap { width: 168px; justify-self: center; } }
+/* The assistant question overlaps the card's lower edge (its padding only), like a chat bubble over the
+   dashboard; on phones it sits below the card. */
+.mock-chat { position: relative; display: flex; align-items: center; gap: 10px; background: var(--bubble-bg); color: var(--bubble-fg); border-radius: 16px 16px 4px 16px; padding: 12px 16px; font-size: 0.9375rem; font-weight: 500; justify-self: end; max-width: calc(100% - 24px); margin: -18px 16px 0 0; box-shadow: 0 14px 28px -12px rgb(22 24 29 / 0.45); }
 .mock-chat .icon { width: 18px; height: 18px; color: var(--primary); }
 .mock figcaption { justify-self: end; font-size: 0.8125rem; }
 @media (min-width: 640px) and (max-width: 959px) { .mock { max-width: 560px; } }
@@ -237,6 +260,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .trust { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-top: clamp(44px, 6vw, 72px); padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .trust li { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; font-weight: 500; }
 .trust .icon { color: var(--muted); width: 18px; height: 18px; }
+.trust-tile { display: inline-grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: var(--secondary); }
+.trust-tile .icon { color: var(--fg); }
 @media (min-width: 1024px) { .trust { grid-template-columns: repeat(4, minmax(0, 1fr)); } .trust li { justify-content: center; } }
 
 /* Phones: the hero is the card. Tighter text so the net-worth card sits in the first screen, not below it. */
@@ -247,13 +272,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .lead { margin-top: 14px; font-size: 1.0625rem; }
   .hero-ctas { margin-top: 22px; gap: 10px; }
   .hint { margin-top: 10px; font-size: 0.8125rem; }
-  .mock-card { padding: 20px; }
+  .mock-card { padding: 16px; }
   .mock-total { font-size: 2.25rem; }
-  .mock-chart { margin: 12px 0 14px; }
-  .mock-chat { font-size: 0.875rem; }
+  .mock-chat { font-size: 0.875rem; margin: 0; max-width: 100%; }
   .trust { gap: 14px 12px; padding: 18px 0; }
   .trust li { align-items: flex-start; font-size: 0.875rem; line-height: 1.4; }
-  .trust .icon { margin-top: 1px; }
+  .trust .icon { margin-top: 0; }
+  .trust-tile { width: 32px; height: 32px; }
 }
 
 /* Sections: one rhythm, one grid. Headings sit left; only pricing and the closing call to action are centred. */
@@ -283,16 +308,50 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tile .icon-tile { grid-row: span 2; width: 40px; height: 40px; }
   .tile h3 { margin-top: 0; font-size: 1.0625rem; }
   .tile p { margin-top: 2px; }
+  .tile .vis { grid-column: 1 / -1; }
 }
 
 .tools { margin-top: clamp(64px, 8vw, 104px); }
 .tools-title { font-size: clamp(1.375rem, 1vw + 1rem, 1.75rem); letter-spacing: -0.015em; }
-.tool-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 56px; margin-top: 20px; }
-@media (min-width: 768px) { .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tool-list li { display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border); }
-.tool-list .icon { margin-top: 3px; color: var(--muted); }
+.tool-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; }
+@media (min-width: 768px) { .tool-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1100px) { .tool-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tool-list li { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.tool-list .icon-tile { flex-shrink: 0; width: 40px; height: 40px; }
 .tool-list strong { font-weight: 600; }
 .tool-list p { color: var(--muted); margin-top: 2px; font-size: 0.9375rem; }
+
+/* How it works: three numbered steps, side by side from 768px (mirrors the app's guide). */
+.how { margin-top: clamp(56px, 7vw, 88px); }
+.how-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; counter-reset: how; }
+@media (min-width: 768px) { .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.how-steps li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.how-steps .icon-tile { grid-row: span 2; width: 40px; height: 40px; }
+.how-steps strong { font-weight: 600; }
+.how-steps p { color: var(--muted); margin-top: 2px; font-size: 0.9375rem; }
+.how-num { position: absolute; top: 14px; right: 16px; font-family: var(--mono); font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.how-steps li > div { grid-column: 2; }
+
+/* Product vignettes under the tiles: tiny, decorative, aria-hidden. */
+.vis { display: grid; gap: 6px; margin-top: 18px; padding: 10px 12px; min-height: 80px; align-content: center; background: var(--secondary); border: 1px solid var(--border); border-radius: 12px; font-size: 0.8125rem; line-height: 1.3; }
+.vis-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.vis-chips span { padding: 2px 7px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); font-family: var(--mono); font-size: 0.6875rem; font-weight: 600; }
+.vis-line { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vis-line > span:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vis-line b { margin-left: auto; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vis-line .pos { color: var(--success); }
+.vis-tick { flex: 0 0 auto !important; font-family: var(--mono); font-weight: 600; }
+.vis-qty { color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+.vis-spark { flex: 1 1 auto; width: 100%; max-width: 90px; height: 22px; color: var(--fg); }
+.vis-line > span.vis-ico:first-child { flex: 0 0 24px; overflow: visible; }
+.vis-ico + span { flex: 1 1 auto; min-width: 0; }
+.tile > p { flex-grow: 1; }
+.vis-ico { display: inline-grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: 7px; background: var(--card); border: 1px solid var(--border); }
+.vis-ico .icon { width: 14px; height: 14px; }
+.vis-cost { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 8px; }
+.vis-cost b { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.vis-cost i { grid-column: 1 / -1; display: block; height: 4px; border-radius: 999px; background: var(--border); position: relative; overflow: hidden; }
+.vis-cost i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 999px; background: var(--seg-2); }
 
 /* The vault: the read-only promise, dark in both themes, the only dark band on the page. */
 .promise { background: var(--vault); color: var(--vault-fg); }
@@ -304,6 +363,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .promise-list li { display: flex; gap: 16px; padding: 22px 0; border-top: 1px solid var(--vault-line); }
 .promise-list li:last-child { border-bottom: 1px solid var(--vault-line); }
 .promise-list .icon { color: var(--vault-muted); margin-top: 3px; }
+.safety-tile { display: inline-grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px; background: var(--vault-card); border: 1px solid var(--vault-line); }
+.safety-tile .icon { margin-top: 0; color: var(--vault-fg); width: 20px; height: 20px; }
+@media (min-width: 640px) and (max-width: 959px) { .safety .promise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } .safety .promise-list li:nth-last-child(2) { border-bottom: 1px solid var(--vault-line); } }
 .promise-list strong { font-weight: 600; }
 .promise-list p { color: var(--vault-muted); margin-top: 4px; font-size: 0.9375rem; }
 /* Is my data safe? The six reassurances of the app (DataSafety.tsx), in the vault next to what KontoMate can reach. */
@@ -333,15 +395,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .app-bar { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .app-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
 .app-body { padding: 22px 24px 0; }
-.app-total { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; }
-.alloc-bar { display: flex; gap: 3px; height: 10px; margin: 18px 0 18px; }
-.alloc-bar span { border-radius: 3px; }
-.s1 { background: var(--seg-1); } .s2 { background: var(--seg-2); } .s3 { background: var(--seg-3); } .s4 { background: var(--seg-4); }
-.alloc-bar .s1 { flex: 44.76; } .alloc-bar .s2 { flex: 35.48; } .alloc-bar .s3 { flex: 12.85; } .alloc-bar .s4 { flex: 6.91; } /* shares of €26,554.05 */
-.alloc-list { display: grid; gap: 10px; font-size: 0.875rem; max-width: 360px; }
-.alloc-list li { display: flex; align-items: center; gap: 10px; }
-.alloc-list .stat { margin-left: auto; font-weight: 500; padding-right: 24px; }
-.alloc-list .dot { border-radius: 3px; }
+.app-bar { align-items: center; }
+.demo-sample { margin-left: auto; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+/* Budget this month: spent of the limit per category; over budget is said in words as well as in colour. */
+.demo-budget { display: grid; gap: 14px; margin-top: 14px; padding-right: 24px; font-size: 0.875rem; }
+.demo-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 500; }
+.demo-amt { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.demo-amt .stat { color: var(--fg); font-weight: 500; }
+.demo-track { display: block; height: 8px; margin-top: 6px; border-radius: 999px; background: var(--secondary); overflow: hidden; }
+.demo-fill { display: block; height: 100%; border-radius: inherit; background: var(--seg-1); }
+.demo-w1 { width: 85.9%; } .demo-w2 { width: 78.8%; } .demo-w3 { width: 92.8%; } .demo-w4 { width: 100%; } /* €386.40/450, €118.20/150, €742/800, over */
+.demo-is-over .demo-fill { background: var(--danger); }
+.demo-over { margin-top: 4px; font-size: 0.8125rem; font-weight: 600; color: var(--danger); }
+.demo-notes { display: grid; gap: 10px; margin-top: 18px; padding: 16px 24px 0 0; border-top: 1px solid var(--border); font-size: 0.875rem; }
+.demo-notes li { display: flex; align-items: center; gap: 12px; }
+.demo-tile { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px; background: var(--secondary); }
+.demo-tile .icon { width: 17px; height: 17px; }
 
 /* Pricing: centred, two plans, Pro raised. Subgrid keeps the blocks of both cards on the same lines. */
 .section-center { text-align: center; }
@@ -375,6 +444,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .faq details { border-bottom: 1px solid var(--border); }
 .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 1.0625rem; border-radius: 4px; }
 .faq summary::-webkit-details-marker { display: none; }
+.faq summary { min-height: 44px; }
+.faq summary > span { flex: 1 1 auto; min-width: 0; }
+.faq-ico { flex-shrink: 0; width: 20px; height: 20px; color: var(--muted); }
 .faq summary::after { content: "+"; flex-shrink: 0; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 50%; font-size: 1.125rem; font-weight: 400; line-height: 1; color: var(--muted); transition: transform var(--t-base) var(--ease), border-color var(--t-fast) var(--ease); }
 .faq summary:hover::after { border-color: var(--border-strong); color: var(--fg); }
 .faq details[open] summary::after { transform: rotate(45deg); }

@@ -30,6 +30,7 @@ The folder is not public: the middleware answers 404 for `/ai-sessions/*` (see `
 
 | Date | Session | Summary |
 |---|---|---|
+| 2026-12-04 | Share image (no log) | `assets/og-image.png` rendered from the new hero card by `scripts/og-image.mjs` (headless Chrome); og:image URL `?v=20261204` so link previews refresh |
 | 2026-12-04 | [Richer visuals](2026-12-04-richer-visuals.md) | Client feedback ("the diagram", "only text"): ui-ux-pro-max review; hero donut card, budget demo card, feature vignettes, How it works steps, icon tiles; no emoji (skill rule) |
 | 2026-12-04 | [Excel/XML and "Is my data safe?"](2026-12-04-excel-xml-and-data-safety.md) | Import formats name Excel and XML (8 languages, About, Legal, JSON-LD); the vault band shows the app's six reassurances in place of its three points; footer link |
 | 2026-11-27 | [Import only, and why it's safe](2026-11-27-import-only-and-security.md) | No platform keys or names; "What KontoMate can reach" card and a new FAQ; real plan limits; legal aligned (Eden AI, Brevo for every e-mail, no broker connections); app docs/legal Google → Brevo |
